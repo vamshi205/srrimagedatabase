@@ -25,8 +25,9 @@ export function useProcedures() {
     return data
       .filter((row) => row[0]?.trim()) // Filter rows with a procedure name
       .map((row) => {
-        // Parse columns directly from array (matching implant-checklist format)
+        // Parse columns directly from array
         // [name, items, fixedItems, fixedQty, instruments, type, instrumentImages]
+        // Items column now contains all items (no separate editable items)
         const [name, items, fixedItems, fixedQty, instruments, type, instrumentImages] = row;
         
         // Parse fixed items and qtys strictly by | only
@@ -37,8 +38,8 @@ export function useProcedures() {
           qty: fixedQtyArr[idx] || '1' 
         }));
         
-        // Parse editable items (from Items column only, pipe-separated)
-        const editableItems = items
+        // Parse items from Items column (pipe-separated, read-only from Excel)
+        const itemsArr = items
           ? items.split('|').map(item => item.trim()).filter(Boolean)
           : [];
         
@@ -58,7 +59,7 @@ export function useProcedures() {
         
         return {
           name: name.trim(),
-          items: editableItems,
+          items: itemsArr, // Items from Excel column (read-only)
           fixedItems: fixedList,
           instruments: instrumentsArr,
           type: type ? type.trim() : 'General',

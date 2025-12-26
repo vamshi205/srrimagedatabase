@@ -1,16 +1,14 @@
-# Ortho DC Creator - New Project
+# Ortho Implant Image Database
 
-A modern React application for creating delivery challans (DC) for orthopedic implants and procedures.
+A modern React application for viewing orthopedic implant instrument images organized by procedures.
 
 ## Features
 
-- **Procedure Management**: Select and manage orthopedic procedures
-- **Item Selection**: Choose items with customizable sizes and quantities
-- **Fixed Items**: Pre-defined items with editable quantities
-- **Instruments**: Manage instruments with image support
-- **Summary Panel**: View comprehensive summary of selected items
-- **PDF Export**: Generate and save PDF documents
-- **Print Preview**: Preview before printing
+- **Procedure Selection**: Browse and search orthopedic procedures
+- **Image Gallery**: View instrument images in a beautiful grid layout
+- **Image Viewer**: Click on any image to view it in full-screen modal
+- **Items Display**: View items and fixed items associated with each procedure
+- **Read-Only Data**: All data comes from Google Sheets - no frontend editing
 
 ## Tech Stack
 
@@ -21,7 +19,6 @@ A modern React application for creating delivery challans (DC) for orthopedic im
 - **shadcn/ui**: UI components
 - **Fuse.js**: Fuzzy search
 - **PapaParse**: CSV parsing
-- **html2pdf.js**: PDF generation
 
 ## Getting Started
 
@@ -53,18 +50,29 @@ npm run build
 src/
 ├── components/
 │   ├── ortho/          # Ortho-specific components
-│   │   ├── OrthoApp.tsx
-│   │   ├── ProcedureCard.tsx
-│   │   ├── ProcedureSelector.tsx
-│   │   ├── SummaryPanel.tsx
-│   │   └── ...
+│   │   ├── OrthoApp.tsx              # Main app component
+│   │   ├── ProcedureSelector.tsx     # Procedure selection/search
+│   │   ├── ProcedureImageGallery.tsx # Image gallery display
+│   │   └── InstrumentImageModal.tsx   # Full-screen image viewer
 │   └── ui/             # shadcn/ui components
 ├── hooks/
-│   └── useProcedures.ts
+│   └── useProcedures.ts # Data fetching and parsing
 ├── types/
-│   └── procedure.ts
+│   └── procedure.ts     # TypeScript types
 └── App.tsx
 ```
+
+## Google Sheets Format
+
+The application reads data from a Google Sheets CSV export with the following columns:
+
+1. **Name**: Procedure name
+2. **Items**: Pipe-separated list of items (read-only)
+3. **Fixed Items**: Pipe-separated list of fixed items
+4. **Fixed Qty**: Pipe-separated quantities for fixed items
+5. **Instruments**: Pipe-separated list of instruments
+6. **Type**: Procedure type/category
+7. **Instrument Images**: Pipe-separated list of image URLs (one per instrument)
 
 ## Configuration
 
@@ -73,6 +81,14 @@ Update the Google Sheets URL in `src/hooks/useProcedures.ts`:
 ```typescript
 const SHEETS_URL = 'YOUR_GOOGLE_SHEETS_CSV_URL';
 ```
+
+## Usage
+
+1. **Login**: Use the login screen to access the application
+2. **Select Procedure**: Browse or search for a procedure
+3. **View Images**: Click on a procedure to see all instrument images in a gallery
+4. **View Full Image**: Click on any image to view it in full-screen modal
+5. **Browse Items**: View associated items and fixed items for each procedure
 
 ## License
 
